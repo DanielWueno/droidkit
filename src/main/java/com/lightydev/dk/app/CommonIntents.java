@@ -23,8 +23,6 @@ import android.os.Parcelable;
 import android.provider.MediaStore;
 import android.text.TextUtils;
 
-import org.apache.http.protocol.HTTP;
-
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -83,7 +81,7 @@ public final class CommonIntents {
   }
 
   public static Intent shareText(String text) {
-    return share(text, HTTP.PLAIN_TEXT_TYPE);
+    return share(text, "text/plain");
   }
 
   public static Intent shareImage(String text, Uri... attachments) {

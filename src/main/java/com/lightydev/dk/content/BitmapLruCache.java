@@ -71,7 +71,7 @@ public final class BitmapLruCache {
 
   }
 
-  private static final class LruCacheV4 extends android.support.v4.util.LruCache<String, Bitmap>
+  private static final class LruCacheV4 extends androidx.collection.LruCache<String, Bitmap>
       implements LruCacheImpl {
 
     public LruCacheV4(int maxSize) {

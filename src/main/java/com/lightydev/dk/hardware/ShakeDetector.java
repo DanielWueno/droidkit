@@ -22,7 +22,6 @@ import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import android.os.SystemClock;
-import android.util.FloatMath;
 
 /**
  * @author Daniel Serdyukov
@@ -70,7 +69,7 @@ public class ShakeDetector implements SensorEventListener {
       final float gX = event.values[0] / SensorManager.GRAVITY_EARTH;
       final float gY = event.values[1] / SensorManager.GRAVITY_EARTH;
       final float gZ = event.values[2] / SensorManager.GRAVITY_EARTH;
-      final float gShake = FloatMath.sqrt(gX * gX + gY * gY + gZ * gZ);
+      final float gShake = (float) Math.sqrt(gX * gX + gY * gY + gZ * gZ);
       if (gShake >= mShakeThresholdGravity) {
         final long now = SystemClock.uptimeMillis();
         if (mLastShakeTime + mShakeSlopTime > now) {
